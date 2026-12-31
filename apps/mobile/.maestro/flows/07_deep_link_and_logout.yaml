@@ -1,0 +1,19 @@
+appId: com.wishflowai.app
+name: 07_deep_link_and_logout  # TC078 deep links, TC008 logout
+---
+- runFlow: ../subflows/ensure_signed_in.yaml
+- openLink: "wishflowai://notifications"
+- assertVisible: "Notifications"
+- back
+- openLink: "wishflowai://automations"
+- assertVisible: "Automations"
+- back
+- tapOn: { id: "tab-more" }
+- assertVisible: ${E2E_EMAIL}
+- scrollUntilVisible: { element: "Sign out", direction: DOWN }
+- tapOn: "Sign out"
+- assertVisible: "Sign out?"
+- tapOn: { id: "confirm-ok" }
+- extendedWaitUntil: { visible: "Welcome back", timeout: 15000 }
+- openLink: "wishflowai://contacts"      # TC010 protected route while signed out
+- assertVisible: "Welcome back"

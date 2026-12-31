@@ -1,0 +1,16 @@
+appId: com.wishflowai.app
+---
+- launchApp
+- runFlow:
+    when: { visible: "Never miss a birthday again" }
+    file: ../flows/01_first_launch_onboarding.yaml
+- extendedWaitUntil: { visible: { text: "(Quick actions|Welcome back)" }, timeout: 30000 }
+- runFlow:
+    when: { visible: "Quick actions" }
+    commands:
+      - runFlow: assert_test_account.yaml     # only ever sign out the test account
+      - tapOn: { id: "tab-more" }
+      - scrollUntilVisible: { element: "Sign out", direction: DOWN }
+      - tapOn: "Sign out"
+      - tapOn: { id: "confirm-ok" }
+- extendedWaitUntil: { visible: "Welcome back", timeout: 20000 }

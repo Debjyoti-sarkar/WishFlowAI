@@ -1,0 +1,35 @@
+appId: com.wishflowai.app
+name: 08_birthday_today_calendar  # TC021, TC024–TC026, TC029 birthday on a contact → Home hero, countdown, calendar
+---
+- runFlow: ../subflows/ensure_signed_in.yaml
+- evalScript: ${output.bn = "Bday" + Math.floor(Math.random() * 100000); output.month = new Date().getMonth() + 1; output.day = new Date().getDate()}
+- tapOn: { id: "tab-contacts" }
+- tapOn: { id: "contacts-add" }
+- tapOn: { id: "contact-name" }
+- inputText: ${output.bn}
+- hideKeyboard
+- scrollUntilVisible: { element: { id: "contact-month" }, direction: DOWN }
+- tapOn: { id: "contact-month" }
+- scrollUntilVisible:
+    element: { id: "${'contact-month-option-' + output.month}" }
+    direction: DOWN
+- tapOn: { id: "${'contact-month-option-' + output.month}" }
+- tapOn: { id: "contact-day" }
+- scrollUntilVisible:
+    element: { id: "${'contact-day-option-' + output.day}" }
+    direction: DOWN
+- tapOn: { id: "${'contact-day-option-' + output.day}" }
+- scrollUntilVisible: { element: { id: "contact-save" }, direction: DOWN }
+- tapOn: { id: "contact-save" }
+- extendedWaitUntil: { visible: "Write a wish with AI", timeout: 20000 }
+- assertVisible: { text: ".*today 🎉.*" }                 # TC024/TC025 countdown says today
+- back
+- tapOn: { id: "tab-home" }
+- extendedWaitUntil: { visible: "🎉 TODAY'S BIRTHDAYS", timeout: 15000 }
+- assertVisible: ${output.bn}
+- tapOn: { id: "tab-calendar" }
+- assertVisible: "Birthdays repeat every year"
+- scrollUntilVisible: { element: { text: "${output.bn}" }, direction: DOWN }   # TC029 today's cell lists it
+- tapOn: "Week"
+- assertVisible: "This week"
+- tapOn: "Month"

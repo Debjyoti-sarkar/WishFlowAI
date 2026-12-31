@@ -1,0 +1,20 @@
+appId: com.wishflowai.app
+name: 01_first_launch_onboarding  # TC first launch — splash, onboarding, permission explained before request
+---
+- launchApp:
+    clearState: true
+    permissions: { all: unset }
+- extendedWaitUntil: { visible: "Never miss a birthday again", timeout: 20000 }
+- tapOn: "Continue"
+- assertVisible: "How it works"
+- tapOn: "Continue"
+- assertVisible: "Stay in the loop"
+- tapOn: "Turn on reminders"
+- runFlow:
+    when: { visible: "Allow" }
+    commands: [ { tapOn: "Allow" } ]
+- assertVisible: "✓ Reminders are on"
+- tapOn: "Continue"
+- assertVisible: "A couple of preferences"
+- tapOn: "Get started"
+- assertVisible: "Welcome back"

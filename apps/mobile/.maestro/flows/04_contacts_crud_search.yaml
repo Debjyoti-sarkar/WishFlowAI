@@ -1,0 +1,63 @@
+appId: com.wishflowai.app
+name: 04_contacts_crud_search  # TC011–TC016, TC019, TC020 contacts
+---
+- runFlow: ../subflows/ensure_signed_in.yaml
+- evalScript: ${output.n = "Maestro" + Math.floor(Math.random() * 100000)}
+- tapOn: { id: "tab-contacts" }
+- tapOn: { id: "contacts-add" }
+- scrollUntilVisible: { element: { id: "contact-save" }, direction: DOWN }
+- tapOn: { id: "contact-save" }
+- scrollUntilVisible: { element: "Name is required", direction: UP }          # TC020 validation
+- tapOn: { id: "contact-name" }
+- inputText: ${output.n + " Friend"}
+- tapOn: { id: "contact-email" }
+- inputText: "not-an-email"
+- hideKeyboard
+- scrollUntilVisible: { element: { id: "contact-save" }, direction: DOWN }
+- tapOn: { id: "contact-save" }
+- scrollUntilVisible: { element: "Enter a valid email address", direction: UP }
+- tapOn: { id: "contact-email" }
+- eraseText: 20
+- inputText: ${output.n.toLowerCase() + "@example.com"}
+- hideKeyboard
+- scrollUntilVisible: { element: { id: "contact-save" }, direction: DOWN }
+- tapOn: { id: "contact-save" }
+- extendedWaitUntil: { visible: "Write a wish with AI", timeout: 15000 }   # TC011 saved to backend
+- tapOn: { id: "contact-edit" }
+- tapOn: { id: "contact-name" }
+- eraseText: 30
+- inputText: ${output.n + " Buddy"}
+- hideKeyboard
+- scrollUntilVisible: { element: { id: "contact-save" }, direction: DOWN }
+- tapOn: { id: "contact-save" }
+- extendedWaitUntil:          # TC012
+    visible: ${output.n + " Buddy"}
+    timeout: 15000
+- back
+- tapOn: { id: "contacts-add" }
+- tapOn: { id: "contact-name" }
+- inputText: ${output.n + " Buddy"}
+- hideKeyboard
+- assertVisible: { id: "duplicate-warning" }                                # TC019
+- back
+- tapOn: { id: "contacts-search" }
+- inputText: ${output.n}
+- assertVisible: ${output.n + " Buddy"}                                            # TC014
+- eraseText: 40
+- inputText: "zzzz-no-match"
+- assertVisible: "No matches"
+- eraseText: 20
+- hideKeyboard
+- tapOn: { id: "contacts-filter" }                                          # TC015/TC016
+- tapOn: "Next birthday"
+- tapOn: "Missing"
+- tapOn: "Reset"
+- back
+- tapOn: ${output.n + " Buddy"}
+- scrollUntilVisible: { element: { id: "contact-delete" }, direction: DOWN }
+- tapOn: { id: "contact-delete" }
+- tapOn: { id: "confirm-ok" }
+- extendedWaitUntil:                                                       # TC013 contact is gone from the list
+    notVisible: ${output.n + " Buddy"}
+    timeout: 20000
+- assertVisible: "Contacts"

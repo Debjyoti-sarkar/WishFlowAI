@@ -1,0 +1,25 @@
+appId: com.wishflowai.app
+name: 03_tabs_and_back  # TC068/TC069/TC009 tabs, Android back, session restore
+---
+- runFlow: ../subflows/ensure_signed_in.yaml
+- stopApp
+- launchApp
+- extendedWaitUntil: { visible: "Quick actions", timeout: 30000 }   # TC009 session restored after restart
+- tapOn: { id: "tab-contacts" }
+- assertVisible: "Contacts"
+- tapOn: { id: "tab-calendar" }
+- assertVisible: "Birthdays repeat every year"
+- tapOn: "Week"
+- tapOn: "Day"
+- tapOn: "Month"
+- tapOn: { id: "tab-messages" }
+- assertVisible: "Drafts, approvals and delivery"
+- tapOn: { id: "tab-more" }
+- assertVisible: "Automation center"
+- scrollUntilVisible: { element: "Help & FAQ", direction: DOWN }
+- tapOn: "Help & FAQ"
+- assertVisible: "Frequently asked"
+- back
+- assertVisible: "Help & FAQ"
+- tapOn: { id: "tab-home" }
+- assertVisible: "Quick actions"

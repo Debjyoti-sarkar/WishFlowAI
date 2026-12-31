@@ -1,0 +1,49 @@
+appId: com.wishflowai.app
+name: 10_automations  # TC043–TC046, TC053 automation create/pause/enable/edit + server run + history
+---
+- runFlow: ../subflows/ensure_signed_in.yaml
+- tapOn: { id: "tab-more" }
+- tapOn: "Automation center"
+- runFlow:
+    when: { visible: "Create automation" }
+    commands: [ { tapOn: "Create automation" } ]
+- runFlow:
+    when: { visible: "New automation" }
+    commands: [ { tapOn: "New automation" } ]
+- tapOn: { id: "automation-name" }
+- eraseText: 40
+- inputText: E2E Rule
+- hideKeyboard
+- scrollUntilVisible: { element: { id: "automation-save" }, direction: DOWN }
+- tapOn: { id: "automation-save" }
+- extendedWaitUntil:                                                       # TC043 listed after create
+    visible: E2E Rule
+    timeout: 20000
+- tapOn: "Pause E2E Rule"
+- extendedWaitUntil:                                                       # TC045 switch now offers Enable
+    visible: "Enable E2E Rule"
+    timeout: 15000
+- tapOn: "Enable E2E Rule"
+- extendedWaitUntil:                                                       # TC046 switch now offers Pause
+    visible: "Pause E2E Rule"
+    timeout: 15000
+- tapOn: E2E Rule
+- tapOn: { id: "automation-name" }
+- eraseText: 40
+- inputText: E2E Rule v2
+- hideKeyboard
+- scrollUntilVisible: { element: { id: "automation-save" }, direction: DOWN }
+- tapOn: { id: "automation-save" }
+- extendedWaitUntil:                                                       # TC044 renamed in list
+    visible: E2E Rule v2
+    timeout: 20000
+# The scheduler picks up today's birthday within a minute. Without an AI key it must fail loudly, never fake a wish.
+- waitForAnimationToEnd
+- tapOn: { id: "automations-history" }
+- runFlow:
+    when: { notVisible: "Automation history" }
+    commands: [ { waitForAnimationToEnd: {} }, { tapOn: { id: "automations-history" } } ]
+- assertVisible: "Automation history"
+- extendedWaitUntil:
+    visible: { text: "(DRAFTED|FAILED)" }
+    timeout: 150000

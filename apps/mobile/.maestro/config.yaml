@@ -1,0 +1,18 @@
+flows:
+  - "flows/*.yaml"
+executionOrder:
+  continueOnFailure: false
+  flowsOrder:
+    - 01_first_launch_onboarding
+    - 02_sign_in_invalid_then_valid
+    - 03_tabs_and_back
+    - 04_contacts_crud_search
+    - 05_compose_wish_and_draft
+    - 06_offline_contact_sync
+    - 07_deep_link_and_logout
+    - 08_birthday_today_calendar
+    - 09a_message_schedule_lifecycle
+    - 09b_message_server_dispatch
+    - 10_automations
+    - 11_settings_support
+    - 12_delete_account

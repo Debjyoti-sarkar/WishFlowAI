@@ -1,0 +1,6 @@
+appId: com.wishflowai.app
+# SAFETY: never act on a real person's account. Fails the flow unless the signed-in account is the E2E test account.
+---
+- tapOn: { id: "tab-more" }
+- assertVisible: ${E2E_EMAIL}
+- tapOn: { id: "tab-home" }

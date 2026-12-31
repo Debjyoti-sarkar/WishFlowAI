@@ -1,0 +1,15 @@
+appId: com.wishflowai.app
+name: 12_delete_account  # Account deletion (runs last; the runner re-seeds the test user afterwards)
+---
+- runFlow: ../subflows/ensure_signed_in.yaml
+- tapOn: { id: "tab-more" }
+- assertVisible: ${E2E_EMAIL}            # SAFETY: second check right before the destructive step
+- scrollUntilVisible: { element: "Privacy & data", direction: DOWN }
+- tapOn: "Privacy & data"
+- scrollUntilVisible: { element: "Delete my account", direction: DOWN }
+- tapOn: "Delete my account"
+- tapOn: { id: "confirm-delete-input" }
+- inputText: "DELETE"
+- hideKeyboard
+- tapOn: { id: "confirm-ok" }
+- extendedWaitUntil: { visible: "Welcome back", timeout: 20000 }

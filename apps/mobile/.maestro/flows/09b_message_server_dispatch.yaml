@@ -1,0 +1,18 @@
+appId: com.wishflowai.app
+name: 09b_message_server_dispatch  # TC053 server-side dispatch + live status update + notification center (TC057)
+# Precondition (done by the runner script): the scheduled message's time was moved to "now".
+---
+- runFlow: ../subflows/ensure_signed_in.yaml
+- tapOn: { id: "tab-messages" }
+- tapOn: "Sent"
+- extendedWaitUntil:            # pg_cron runs the scheduler every minute
+    visible: "Happy birthday from the E2E suite!"
+    timeout: 150000
+- tapOn: "Happy birthday from the E2E suite!"
+- assertVisible: "We reminded you to send this yourself."
+- back
+- tapOn: { id: "tab-home" }
+- tapOn: { id: "home-notifications" }
+- extendedWaitUntil: { visible: { text: "Time to send .*" }, timeout: 15000 }
+- tapOn: { text: "Time to send .*" }
+- assertVisible: "We reminded you to send this yourself."

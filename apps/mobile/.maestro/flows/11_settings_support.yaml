@@ -1,0 +1,33 @@
+appId: com.wishflowai.app
+name: 11_settings_support  # TC073/TC074 theme, notification prefs, privacy, help/FAQ, support ticket
+---
+- runFlow: ../subflows/ensure_signed_in.yaml
+- tapOn: { id: "tab-more" }
+- tapOn: "Preferences"
+- tapOn: "Dark"
+- assertVisible: "Appearance"
+- takeScreenshot: dark-mode
+- tapOn: "Light"
+- tapOn: "System"
+- back
+- tapOn: "Notifications"
+- assertVisible: "Push on this phone"
+- scrollUntilVisible: { element: "Message sent", direction: DOWN }
+- back
+- scrollUntilVisible: { element: "Privacy & data", direction: DOWN }
+- tapOn: "Privacy & data"
+- assertVisible: "Use shared memories in AI wishes"
+- back
+- scrollUntilVisible: { element: "Help & FAQ", direction: DOWN }
+- tapOn: "Help & FAQ"
+- tapOn: "How are leap-day birthdays handled?"
+- assertVisible: { text: ".*February 28 in non-leap years.*" }
+- scrollUntilVisible: { element: "Contact support", direction: DOWN }
+- tapOn: "Contact support"
+- tapOn: { id: "support-subject" }
+- inputText: "E2E question"
+- tapOn: { id: "support-body" }
+- inputText: "Does the scheduler work when my phone is off?"
+- hideKeyboard
+- tapOn: "Send"
+- extendedWaitUntil: { visible: "Frequently asked", timeout: 20000 }   # ticket sent → back on Help

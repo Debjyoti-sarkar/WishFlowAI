@@ -1,0 +1,22 @@
+appId: com.wishflowai.app
+onFlowComplete:
+  - setAirplaneMode: disabled
+name: 06_offline_contact_sync  # TC061–TC065 offline cache, offline create, sync on reconnect
+---
+- runFlow: ../subflows/ensure_signed_in.yaml
+- tapOn: { id: "tab-contacts" }
+- setAirplaneMode: enabled
+- extendedWaitUntil: { visible: { text: "Offline.*" }, timeout: 20000 }
+- tapOn: { id: "contacts-add" }
+- tapOn: { id: "contact-name" }
+- evalScript: ${output.name = "Offline " + Math.floor(Math.random() * 1000000)}
+- inputText: ${output.name}
+- hideKeyboard
+- scrollUntilVisible: { element: { id: "contact-save" }, direction: DOWN }
+- tapOn: { id: "contact-save" }
+- extendedWaitUntil: { visible: "Saved offline — will sync when you're back online", timeout: 15000 }
+- back
+- extendedWaitUntil: { visible: "Pending sync", timeout: 10000 }
+- setAirplaneMode: disabled
+- extendedWaitUntil: { notVisible: "Pending sync", timeout: 45000 }
+- assertVisible: ${output.name}

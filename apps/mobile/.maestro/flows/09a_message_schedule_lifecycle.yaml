@@ -1,0 +1,28 @@
+appId: com.wishflowai.app
+name: 09a_message_schedule_lifecycle  # TC047–TC050 schedule, reschedule, cancel, schedule again ("Remind me")
+---
+- runFlow: ../subflows/ensure_signed_in.yaml
+- tapOn: { id: "tab-home" }
+- tapOn: "Write wish"
+- tapOn: { id: "compose-contact" }
+- tapOn: { text: "Bday.*", index: 0 }
+- scrollUntilVisible: { element: { id: "compose-editor" }, direction: DOWN }
+- tapOn: { id: "compose-editor" }
+- inputText: "Happy birthday from the E2E suite!"
+- hideKeyboard
+- scrollUntilVisible: { element: { id: "compose-schedule" }, direction: DOWN }
+- tapOn: { id: "compose-schedule" }
+- extendedWaitUntil: { visible: "Schedule delivery", timeout: 10000 }
+- tapOn: "Remind me"
+- tapOn: { id: "compose-confirm-schedule" }
+- extendedWaitUntil: { visible: "SCHEDULED", timeout: 20000 }
+- assertVisible: { text: "Sends .*" }
+- tapOn: { id: "message-reschedule" }
+- tapOn: "Confirm"
+- extendedWaitUntil: { visible: { text: "Scheduled for .*" }, timeout: 15000 }   # TC050
+- tapOn: { id: "message-cancel" }
+- tapOn: { id: "confirm-ok" }
+- extendedWaitUntil: { visible: "CANCELLED", timeout: 15000 }                     # TC049
+- tapOn: { id: "message-schedule" }
+- tapOn: "Confirm"
+- extendedWaitUntil: { visible: "SCHEDULED", timeout: 15000 }                     # TC048

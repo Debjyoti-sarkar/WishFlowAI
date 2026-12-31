@@ -1,0 +1,18 @@
+appId: com.wishflowai.app
+---
+- launchApp
+- runFlow:
+    when: { visible: "Never miss a birthday again" }
+    file: ../flows/01_first_launch_onboarding.yaml
+- extendedWaitUntil: { visible: { text: "(Quick actions|Welcome back)" }, timeout: 30000 }
+- runFlow:
+    when: { visible: "Welcome back" }
+    commands:
+      - tapOn: { id: "signin-email" }
+      - inputText: ${E2E_EMAIL}
+      - tapOn: { id: "signin-password" }
+      - inputText: ${E2E_PASSWORD}
+      - hideKeyboard
+      - tapOn: { id: "signin-submit" }
+- extendedWaitUntil: { visible: "Quick actions", timeout: 30000 }
+- runFlow: assert_test_account.yaml
